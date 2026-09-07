@@ -10,8 +10,26 @@
     <main>
       <h1>Expense Calculator</h1>
       <div class="EditExpenses">
-        <button>Add Expense</button>
-        <button>Edit Expenses</button>
+        <button id="add-expense">Add Expense</button>
+        <button id="edit-expense">Edit Expenses</button>
+      </div>
+
+      <div class="popup hidden-popup">
+        <button class="close close-btn">X</button>
+        <label for="">
+          <p>Expense Name:</p>
+          <input class="expense-name" type="text" />
+        </label>
+
+        <label for="">
+          <p>Expense Amount:</p>
+          <input class="expense-amount" type="text" />
+        </label>
+
+        <label for="">
+          <p>Category:</p>
+          <input class="category" type="text" />
+        </label>
       </div>
       <div class="viewExpenses">
         <table>
@@ -37,7 +55,8 @@
           </tr>
         </table>
       </div>
-      <button>Calculate Total</button>
+      <button class="total">Calculate Total</button>
     </main>
+    <script src="/Day 1/script.js"></script>
   </body>
 </html>
