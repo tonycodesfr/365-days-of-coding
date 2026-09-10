@@ -18,21 +18,23 @@
         <button class="close close-btn">X</button>
         <label for="">
           <p>Expense Name:</p>
-          <input class="expense-name" type="text" />
+          <input class="expense-name" id="new-expense-name" type="text" />
         </label>
 
         <label for="">
           <p>Expense Amount:</p>
-          <input class="expense-amount" type="text" />
+          <input class="expense-amount" id="new-expense-amount" type="text" />
         </label>
 
         <label for="">
           <p>Category:</p>
-          <input class="category" type="text" />
+          <input class="category" id="new-expense-category" type="text" />
         </label>
+        <br />
+        <input type="submit" id="submit-new-entry" />
       </div>
       <div class="viewExpenses">
-        <table>
+        <table id="table-expense">
           <tr>
             <th>Expense Name</th>
             <th>Amount</th>
