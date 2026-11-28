@@ -33,24 +33,27 @@
         <br />
         <input type="submit" id="submit-new-entry" />
       </div>
+
+      <div class="popup edit-popup">
+        <button class="close-edit-button close">X</button>
+        <p>what is the id number of the expense you want to edit: </p>
+        <input class="expenseId" type="number" />
+        <input
+          class="edit-expense-submit-button"
+          type="submit"
+          value="Submit"
+        />
+      </div>
       <div class="viewExpenses">
         <table id="table-expense">
           <tr>
+            <th>Id</th>
             <th>Expense Name</th>
             <th>Amount</th>
             <th>Categoty</th>
           </tr>
           <tr>
-            <td>Mega Chicken</td>
-            <td>2000</td>
-            <td>Food</td>
-          </tr>
-          <tr>
-            <td>Mega Chicken</td>
-            <td>2000</td>
-            <td>Food</td>
-          </tr>
-          <tr>
+            <td>-1</td>
             <td>Mega Chicken</td>
             <td>2000</td>
             <td>Food</td>

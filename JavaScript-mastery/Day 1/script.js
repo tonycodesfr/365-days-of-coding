@@ -7,6 +7,10 @@ const NewExpenseAmount = document.getElementById("new-expense-amount");
 const NewExpenseCategory = document.getElementById("new-expense-category");
 const submitNewEntry = document.getElementById("submit-new-entry");
 const table = document.getElementById("table-expense");
+const editPopUP = document.querySelector(".edit-popup");
+const closeEditButton = document.querySelector(".close-edit-button");
+const editEntryBtn = document.querySelector(".edit-expense-submit-button");
+const editEntryId = document.querySelector(".expenseId");
 
 const expenses = [];
     // const expenses = [{id: 1, name: lexus, amount: 40mil, category: transport}]
@@ -17,59 +21,89 @@ addExpense.addEventListener("click", () => {
 
 });
 
+closeButton.addEventListener("click", () => {
+popup.classList.add("hidden-popup");
+});
 
-    closeButton.addEventListener("click", () => {
-    popup.classList.add("hidden-popup");
+EditExpense.addEventListener("click",  () => {
+    editPopUP.classList.remove("edit-popup");
+});
+
+closeEditButton.addEventListener("click", () => {
+    editPopUP.classList.add("edit-popup");
+    editEntryId.value = "";
 });
 
 
-let counter = 1
+
+
+
+let counter = 0;
 
 submitNewEntry.addEventListener("click", () => {
 
-        const newName = NewExpenseName.value;
-        const newAmount = NewExpenseAmount.value;
-        const newCategory = NewExpenseCategory.value;
+    const newName = NewExpenseName.value;
+    const newAmount = NewExpenseAmount.value;
+    const newCategory = NewExpenseCategory.value;
 
 
-        expenses.push({id: counter, expenseName: newName, expenseAmount: newAmount, expenseCategory: newCategory});
+    expenses.push({id: counter, expenseName: newName, expenseAmount: newAmount, expenseCategory: newCategory});
 
-        console.log(expenses[1].id);
-        counter++
-
-        // Find out how to display each expense based on its id in the table
-
-
-        // Find out how to choose and select a particular object in the array
-        // Write the markup and style to select a particular id by tapping on edit and choosing an id
-        // Write the calculate total button
-
-
-        // The code below can not work because i can not just append the data to the table, i need to be able to control and manage each of the data, so the table data has to pull from the expenses array so i can easily edit the data there. So the data that will be appended will have to be pulled from the expenses array and it has to be added with its id so i can control them.
+    // console.log(expenses[counter].expenseName);
 
     const newRow = document.createElement("tr");
+    newRow.classList.add(`row${counter}`);
 
+    const rowId = document.createElement("td");
+    rowId.textContent = counter;
+
+    const newTableName = document.createElement("td");
+    newTableName.textContent = expenses[counter].expenseName;
+    
+    const NewTableAmount = document.createElement("td");
+    NewTableAmount.textContent = expenses[counter].expenseAmount;
     
     const newTableCategory = document.createElement("td");
-    newItem.textContent = expenses;
-    
-    const newAmount = document.createElement("td");
-    newAmount.textContent = NewAmount;
-    
-    const newItem = document.createElement("td");
-    newItem.textContent = NewName;
+    newTableCategory.textContent = expenses[counter].expenseCategory;
    
+    counter++
 
-    newRow.appendChild(newItem);
-    newRow.appendChild(newAmount);
-    newRow.appendChild(newCategory);
+    newRow.appendChild(rowId);
+    newRow.appendChild(newTableName);
+    newRow.appendChild(NewTableAmount);
+    newRow.appendChild(newTableCategory);
 
-    table.appendChild(newRow);
+    table.appendChild(newRow);  
+
+    NewExpenseName.value = "";
+    NewExpenseAmount.value = "";
+    NewExpenseCategory.value = "";
+
 
      popup.classList.add("hidden-popup");
 
 });
 
-// Ask user for 3 inputs
-// Save user inputs in an array
-// print the users input in the terminal
+editEntryBtn.addEventListener("click", () => {
+
+   const idNumber =  editEntryId.value;
+    
+    if (expenses[idNumber]) {
+        editPopUP.classList.add("edit-popup");
+                
+        NewExpenseName.value = expenses[idNumber].expenseName;
+        NewExpenseAmount.value = expenses[idNumber].expenseAmount;
+        NewExpenseCategory.value = expenses[idNumber].expenseCategory;
+
+        popup.classList.remove("hidden-popup");
+
+        expenses[idNumber].expenseName = NewExpenseName.value;
+        expenses[idNumber].expenseAmount = NewExpenseAmount.value;
+        expenses[idNumber].expenseCategory = NewExpenseCategory.value;
+
+
+    } else {
+        alert("There is no expense with this id number!");
+    }
+});
+

@@ -55,6 +55,9 @@ th,td {
 .hidden-popup {
     display: none;    
 }
+.edit-popup {
+    max-width: 60%;
+}
 
 input {
     margin-bottom: 10px;
@@ -71,4 +74,7 @@ input {
     top: 0;
     margin: 15px 10px;
     border-radius: 50%;
+}
+.edit-popup{
+    display: none;
 }
